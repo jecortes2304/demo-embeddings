@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: demo-embeddings
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/embeddings_demo
+    username: ${POSTGRES_USER:-postgres}
+    password: ${POSTGRES_PASSWORD:-password}
+    hikari:
+      schema: public
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  threads:
+    virtual:
+      enabled: true
+
+ollama-config:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  api-key: ${OLLAMA_API_KEY}
+  model: ${OLLAMA_MODEL:nomic-embed-text:latest}
+  embeddings_endpoint: ${OLLAMA_EMBEDDINGS_ENDPOINT:/v1/embeddings}
